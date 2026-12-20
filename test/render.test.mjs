@@ -94,7 +94,7 @@ describe('renderPage', () => {
     const html = renderPage({ site, version, notes: [] });
     assert.match(
       html,
-      /<\/time> · <a href="https:\/\/github\.com\/AnatoliyLozovenko\/agent-hub-sandbox">исходники<\/a>\s*<\/footer>/,
+      /<\/time> · <a href="https:\/\/github\.com\/AnatoliyLozovenko\/agent-hub-sandbox" target="_blank" rel="noopener">исходники<\/a>\s*<\/footer>/,
     );
   });
 

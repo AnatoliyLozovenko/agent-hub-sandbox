@@ -119,7 +119,7 @@ ${journal}
     </section>
   </main>
   <footer class="footer">
-    версия <code>${escapeHtml(version.sha.slice(0, 7))}</code> · собрано <time datetime="${escapeHtml(version.builtAt)}">${escapeHtml(formatDateTime(version.builtAt))}</time> · <a href="${SOURCE_URL}">исходники</a>
+    версия <code>${escapeHtml(version.sha.slice(0, 7))}</code> · собрано <time datetime="${escapeHtml(version.builtAt)}">${escapeHtml(formatDateTime(version.builtAt))}</time> · <a href="${SOURCE_URL}" target="_blank" rel="noopener">исходники</a>
   </footer>
 </body>
 </html>
