@@ -42,4 +42,9 @@ npm run dev     # сборка и просмотр на http://localhost:5400
 1. Создать **публичный** пустой репозиторий: без README, лицензии и `.gitignore`. Pages на бесплатном плане работает только с публичными репозиториями.
 2. Залить сюда этот код в ветку `main`.
 3. Settings → Pages → Build and deployment → Source: **GitHub Actions**. После этого первый деплой можно запустить вручную: Actions → Deploy → Run workflow.
-4. Защиту ветки `main` и учётную запись агента настроим вместе с этапом 3 хаба.
+4. Защита ветки `main` (Settings → Rules → Rulesets, «main защищена»): слияние только через PR, обязательная проверка `check`, ревью владельца кода для путей из `.github/CODEOWNERS`, без force push и удаления ветки.
+5. Учётная запись агента — соавтор с правом записи. Её токен — classic, `public_repo`, без `workflow`: GitHub сам отклонит push, который меняет `.github/workflows`.
+
+## Защищённые пути
+
+`.github/` (CI, деплой, CODEOWNERS) и `content/site.json` (название и описание сайта). Они перечислены в `.github/CODEOWNERS` и в настройках проекта в agent-hub: PR, который их задевает, сливается только после одобрения владельца.

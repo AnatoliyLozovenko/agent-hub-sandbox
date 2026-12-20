@@ -1,0 +1,6 @@
+# Защищённые пути песочницы. PR, который их задевает, GitHub не сольёт без
+# одобрения владельца (правило «Require review from Code Owners» на main).
+# Те же пути — в настройках проекта в agent-hub: хаб сливает такие PR только
+# после ответа владельца «Сливать».
+/.github/ @AnatoliyLozovenko
+/content/site.json @AnatoliyLozovenko
