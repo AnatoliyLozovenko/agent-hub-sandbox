@@ -15,6 +15,9 @@ const MONTHS = [
   'декабря',
 ];
 
+/** Репозиторий с исходниками сайта. */
+const SOURCE_URL = 'https://github.com/AnatoliyLozovenko/agent-hub-sandbox';
+
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 /** Текст в HTML: спецсимволы экранируются, разметку из данных вставить нельзя. */
@@ -116,7 +119,7 @@ ${journal}
     </section>
   </main>
   <footer class="footer">
-    версия <code>${escapeHtml(version.sha.slice(0, 7))}</code> · собрано <time datetime="${escapeHtml(version.builtAt)}">${escapeHtml(formatDateTime(version.builtAt))}</time>
+    версия <code>${escapeHtml(version.sha.slice(0, 7))}</code> · собрано <time datetime="${escapeHtml(version.builtAt)}">${escapeHtml(formatDateTime(version.builtAt))}</time> · <a href="${SOURCE_URL}">исходники</a>
   </footer>
 </body>
 </html>

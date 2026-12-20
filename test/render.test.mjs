@@ -90,6 +90,14 @@ describe('renderPage', () => {
     );
   });
 
+  it('в подвале после времени сборки — ссылка на исходники', () => {
+    const html = renderPage({ site, version, notes: [] });
+    assert.match(
+      html,
+      /<\/time> · <a href="https:\/\/github\.com\/AnatoliyLozovenko\/agent-hub-sandbox">исходники<\/a>\s*<\/footer>/,
+    );
+  });
+
   it('пустой журнал — так и написано', () => {
     assert.match(renderPage({ site, version, notes: [] }), /Записей пока нет/);
   });
