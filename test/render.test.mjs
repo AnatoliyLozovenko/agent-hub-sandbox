@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { escapeHtml, formatDate, renderPage, sortNotes, validateNotes } from '../src/render.mjs';
+import { escapeHtml, formatDate, formatDateTime, renderPage, sortNotes, validateNotes } from '../src/render.mjs';
 
 const site = { title: 'Песочница', description: 'Тестовый сайт' };
 const version = { sha: '0123456789abcdef', builtAt: '2026-12-20T10:00:00.000Z' };
@@ -23,6 +23,27 @@ describe('formatDate', () => {
   it('не принимает чужой формат и несуществующие даты', () => {
     assert.throws(() => formatDate('20.12.2026'), /ГГГГ-ММ-ДД/);
     assert.throws(() => formatDate('2026-02-30'), /нет в календаре/);
+  });
+});
+
+describe('formatDateTime', () => {
+  it('пишет время сборки по-русски, в UTC', () => {
+    assert.equal(formatDateTime('2026-12-20T10:00:00.000Z'), '20 декабря 2026, 10:00 UTC');
+  });
+
+  it('часы и минуты — двузначные', () => {
+    assert.equal(formatDateTime('2027-03-01T09:05:00.000Z'), '1 марта 2027, 09:05 UTC');
+    assert.equal(formatDateTime('2027-03-01T00:00:00Z'), '1 марта 2027, 00:00 UTC');
+  });
+
+  it('приводит время со смещением к UTC', () => {
+    assert.equal(formatDateTime('2026-12-20T23:30:00+03:00'), '20 декабря 2026, 20:30 UTC');
+    assert.equal(formatDateTime('2026-12-20T23:30:00-03:00'), '21 декабря 2026, 02:30 UTC');
+  });
+
+  it('не принимает не-время', () => {
+    assert.throws(() => formatDateTime('вчера'), /не ISO-строка/);
+    assert.throws(() => formatDateTime(undefined), /не ISO-строка/);
   });
 });
 
@@ -63,6 +84,10 @@ describe('renderPage', () => {
     assert.ok(html.indexOf('Новая запись') < html.indexOf('Старая запись'), 'новая запись выше старой');
     assert.match(html, /&lt;b&gt;не разметка&lt;\/b&gt;/);
     assert.match(html, /версия <code>0123456<\/code>/);
+    assert.match(
+      html,
+      /собрано <time datetime="2026-12-20T10:00:00\.000Z">20 декабря 2026, 10:00 UTC<\/time>/,
+    );
   });
 
   it('пустой журнал — так и написано', () => {

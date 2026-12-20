@@ -40,6 +40,17 @@ export function formatDate(value) {
   return `${day} ${MONTHS[month - 1]} ${year}`;
 }
 
+/** 2026-12-20T10:00:00.000Z → 20 декабря 2026, 10:00 UTC. */
+export function formatDateTime(value) {
+  const date = new Date(value);
+  if (typeof value !== 'string' || Number.isNaN(date.getTime())) {
+    throw new Error(`Время «${value}» — не ISO-строка`);
+  }
+  const pad = (number) => String(number).padStart(2, '0');
+  const day = `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  return `${day}, ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())} UTC`;
+}
+
 /** Журнал: новые записи сверху, при одинаковой дате — в порядке файла. */
 export function sortNotes(notes) {
   return notes
@@ -105,7 +116,7 @@ ${journal}
     </section>
   </main>
   <footer class="footer">
-    версия <code>${escapeHtml(version.sha.slice(0, 7))}</code> · собрано <time datetime="${escapeHtml(version.builtAt)}">${escapeHtml(version.builtAt)}</time>
+    версия <code>${escapeHtml(version.sha.slice(0, 7))}</code> · собрано <time datetime="${escapeHtml(version.builtAt)}">${escapeHtml(formatDateTime(version.builtAt))}</time>
   </footer>
 </body>
 </html>
