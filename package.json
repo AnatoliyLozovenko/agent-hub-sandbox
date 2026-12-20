@@ -1,0 +1,15 @@
+{
+  "name": "agent-hub-sandbox",
+  "private": true,
+  "description": "Песочница agent-hub: тестовый сайт для полного цикла — задача, PR, CI, слияние, деплой, проверка прода",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test",
+    "check": "node --test && node src/build.mjs",
+    "dev": "node src/build.mjs && node scripts/serve.mjs"
+  }
+}

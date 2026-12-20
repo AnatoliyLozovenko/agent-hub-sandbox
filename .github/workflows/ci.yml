@@ -1,0 +1,28 @@
+# Проверки на каждый PR и на main: тесты и сборка — то же, что `npm run check` локально.
+# Имя задачи «check» — его хаб и защита ветки main ждут зелёным перед слиянием.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm run check

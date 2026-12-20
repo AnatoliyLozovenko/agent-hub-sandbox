@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light;
+  --ink: #14171c;
+  --muted: #5b6472;
+  --line: #e3e6eb;
+  --paper: #fbfbfa;
+  --accent: #b45309;
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font: 500 0.8rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.journal {
+  margin-top: 3.5rem;
+}
+
+.journal h2 {
+  margin: 0 0 1rem;
+  font: 500 0.8rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.note {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.note time {
+  font: 0.85rem/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.note h3 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.note p {
+  margin: 0;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  font: 0.8rem/1.5 var(--mono);
+  color: var(--muted);
+}
+
+.footer code {
+  font: inherit;
+  color: var(--ink);
+}
