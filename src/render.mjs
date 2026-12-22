@@ -78,6 +78,19 @@ export function validateNotes(notes) {
   return notes;
 }
 
+/** Число с существительным: 1 запись, 2 записи, 5 записей, 21 запись, 11 записей. */
+export function pluralizeNotes(count) {
+  if (!Number.isInteger(count) || count < 0) throw new Error(`Число записей «${count}» — не целое неотрицательное`);
+  const lastTwo = count % 100;
+  const last = count % 10;
+  let word = 'записей';
+  if (lastTwo < 11 || lastTwo > 14) {
+    if (last === 1) word = 'запись';
+    else if (last >= 2 && last <= 4) word = 'записи';
+  }
+  return `${count} ${word}`;
+}
+
 function renderNote(note) {
   return [
     '        <li class="note">',
@@ -114,7 +127,7 @@ export function renderPage({ site, notes, version }) {
       <p class="lead">${escapeHtml(site.description)}</p>
     </header>
     <section class="journal" aria-labelledby="journal-title">
-      <h2 id="journal-title">Журнал изменений</h2>
+      <h2 id="journal-title">Журнал изменений · ${pluralizeNotes(notes.length)}</h2>
 ${journal}
     </section>
   </main>

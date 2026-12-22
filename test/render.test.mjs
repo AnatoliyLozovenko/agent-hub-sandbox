@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { escapeHtml, formatDate, formatDateTime, renderPage, sortNotes, validateNotes } from '../src/render.mjs';
+import { escapeHtml, formatDate, formatDateTime, pluralizeNotes, renderPage, sortNotes, validateNotes } from '../src/render.mjs';
 
 const site = { title: 'Песочница', description: 'Тестовый сайт' };
 const version = { sha: '0123456789abcdef', builtAt: '2026-12-20T10:00:00.000Z' };
@@ -69,6 +69,38 @@ describe('validateNotes', () => {
   });
 });
 
+describe('pluralizeNotes', () => {
+  it('склоняет «запись» по-русски', () => {
+    const cases = {
+      0: '0 записей',
+      1: '1 запись',
+      2: '2 записи',
+      4: '4 записи',
+      5: '5 записей',
+      11: '11 записей',
+      12: '12 записей',
+      14: '14 записей',
+      20: '20 записей',
+      21: '21 запись',
+      22: '22 записи',
+      25: '25 записей',
+      101: '101 запись',
+      111: '111 записей',
+      112: '112 записей',
+      122: '122 записи',
+    };
+    for (const [count, expected] of Object.entries(cases)) {
+      assert.equal(pluralizeNotes(Number(count)), expected);
+    }
+  });
+
+  it('не принимает не-число', () => {
+    assert.throws(() => pluralizeNotes(-1), /не целое/);
+    assert.throws(() => pluralizeNotes(1.5), /не целое/);
+    assert.throws(() => pluralizeNotes('3'), /не целое/);
+  });
+});
+
 describe('renderPage', () => {
   it('название, версия и записи журнала — новые выше старых', () => {
     const html = renderPage({
@@ -88,6 +120,14 @@ describe('renderPage', () => {
       html,
       /собрано <time datetime="2026-12-20T10:00:00\.000Z">20 декабря 2026, 10:00 UTC<\/time>/,
     );
+  });
+
+  it('в заголовке журнала — число записей', () => {
+    const note = { date: '2026-12-20', title: 'a', text: 'b' };
+    const title = (notes) => renderPage({ site, version, notes }).match(/<h2 id="journal-title">(.*?)<\/h2>/)[1];
+    assert.equal(title([note, note, note, note]), 'Журнал изменений · 4 записи');
+    assert.equal(title([note]), 'Журнал изменений · 1 запись');
+    assert.equal(title([]), 'Журнал изменений · 0 записей');
   });
 
   it('в подвале после времени сборки — ссылка на исходники', () => {
